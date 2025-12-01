@@ -103,7 +103,7 @@ def script_generation(state: State):
             content=USER_PROMPT.format(user_prompt=user_prompt)
         ),
         HumanMessage(
-            content="\n\n---\n\n".join([
+            content="\n---\n".join([
                 INTERPRETATION_RESULT_PROMPT.format(
                     start=start,
                     end=end,

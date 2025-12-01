@@ -24,7 +24,7 @@ class SegmentScriptList(BaseModel):
                 end=end,
                 script=seg_script.script,
             ))
-        return "\n\n---\n\n".join(res)
+        return "\n---\n".join(res)
 
 def merge_dicts(current: dict, new_updates: dict) -> dict:
     return current | new_updates

@@ -1,0 +1,209 @@
+.app-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+.app-header {
+  padding: 20px;
+  color: white;
+  text-align: center;
+  background: rgba(0, 0, 0, 0.1);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  animation: slideInUp 0.4s ease;
+}
+
+.header-content h1 {
+  font-size: 32px;
+  margin-bottom: 4px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+.header-content p {
+  font-size: 14px;
+  opacity: 0.9;
+  font-weight: 400;
+}
+
+.app-main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(135deg, #f5f7ff 0%, #f0e8ff 100%);
+  margin: 20px;
+  border-radius: 28px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+  animation: slideInUp 0.5s ease 0.1s both;
+}
+
+.app-footer {
+  padding: 0;
+  background: transparent;
+  margin: 0 20px 20px 20px;
+  border-radius: 28px;
+  overflow: hidden;
+  animation: slideInUp 0.5s ease 0.2s both;
+  display: flex;
+  flex-direction: column;
+}
+
+.completion-footer {
+  text-align: center;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  border-radius: 28px;
+  font-size: 18px;
+  font-weight: 600;
+  animation: fadeIn 0.4s ease;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+  box-sizing: border-box;
+  width: 100%;
+}
+
+.completion-content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  align-items: center;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 40px 20px;
+}
+
+.completion-content p {
+  margin: 0;
+  font-size: 20px;
+}
+
+.download-buttons {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+  width: 100%;
+  box-sizing: border-box; /* 包括任何padding */
+}
+
+.download-btn {
+  padding: 12px 24px;
+  background: white;
+  color: #667eea;
+  border-radius: 12px;
+  font-weight: 600;
+  font-size: 14px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  border: none;
+  white-space: normal; /* 允许文本换行 */
+  word-break: break-word; /* 长单词自动换行 */
+  max-width: 150px; /* 限制按钮宽度，促进换行 */
+}
+
+.download-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+}
+
+.download-btn:active {
+  transform: translateY(0);
+}
+
+.download-btn.secondary {
+  background: rgba(255, 255, 255, 0.2);
+  color: white;
+  border: 2px solid white;
+}
+
+.composing-status {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 20px;
+  background: rgba(102, 126, 234, 0.1);
+  border-radius: 12px;
+  margin-bottom: 16px;
+}
+
+.loading-spinner {
+  width: 24px;
+  height: 24px;
+  border: 3px solid rgba(102, 126, 234, 0.3);
+  border-top-color: #667eea;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.video-preview {
+  width: 100%;
+  max-height: 450px; /* 限制预览区域高度 */
+  overflow-y: auto; /* 超出时显示滚动条 */
+}
+
+.video-preview video {
+  max-width: 100%;
+  max-height: 300px; /* 限制视频播放器高度 */
+  height: auto;
+  display: block;
+}
+
+.error-toast {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #ff6b6b;
+  color: white;
+  padding: 14px 20px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 4px 16px rgba(255, 107, 107, 0.4);
+  animation: slideInUp 0.3s ease;
+  max-width: 400px;
+  word-break: break-word;
+}
+
+.error-toast button {
+  background: transparent;
+  color: white;
+  font-size: 20px;
+  padding: 0;
+  cursor: pointer;
+  line-height: 1;
+}
+
+@media (max-width: 768px) {
+  .app-container {
+    padding: 0;
+  }
+
+  .app-main {
+    margin: 10px;
+    border-radius: 16px;
+  }
+
+  .app-footer {
+    margin: 0 10px 10px 10px;
+    border-radius: 16px;
+  }
+
+  .header-content h1 {
+    font-size: 24px;
+  }
+
+  .message-bubble {
+    max-width: 85%;
+  }
+}
